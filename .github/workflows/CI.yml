@@ -26,5 +26,9 @@ jobs:
           file: ./frontend/Dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-fe-master:latest
-
+    
+  deploy:
+    needs: [frontend,backend]
+    uses: ./.github/workflow/cd.yml
+    secrets: inherit
     
