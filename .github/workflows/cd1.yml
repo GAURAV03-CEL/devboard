@@ -5,13 +5,8 @@ name: CD
 on:
  workflow_call:
 
-  workflows: ['CI']
-  types: [completed]
-  branches:
-      - 'advanced'
-
 jobs:
- deploy:
+  deploy:
      runs-on: self-hosted
      steps: 
         - name: Code Checkout

@@ -1,0 +1,34 @@
+#Goal: build the image for devboard frontend push to docker hub
+name: CI
+
+on:
+  push:
+    branches: [master]
+
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Docker Setup [Login]
+        uses: docker/login-action@v4
+        with:
+           username: ${{ vars.DOCKERHUB_USERNAME }}
+           password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Docker Build and Push 
+        uses:  docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-fe-master:latest
+    
+  deploy:
+     needs: [frontend,backend]
+     uses: ./.github/workflows/cd1.yml
+     secrets: inherit
+    
